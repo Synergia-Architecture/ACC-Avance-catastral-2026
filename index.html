@@ -165,6 +165,60 @@ tr:hover td{background:#f8fcfd}
   .mini-ring{margin:auto}
   .meta-grid{grid-template-columns:1fr}
 }
+
+/* Rediseño gráfico interactivo: tarjetas circulares, elementos compactos y sin desbordes */
+.container{padding:18px 24px 28px;max-width:1780px;margin:auto}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(170px,1fr));gap:12px;margin-bottom:12px}
+.kpi{padding:14px 15px 13px;position:relative;overflow:hidden;min-width:0}
+.kpi .value{font-size:26px;font-weight:800;margin-top:6px;color:#062d42;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid-main{display:grid;grid-template-columns:minmax(620px,1.35fr) minmax(430px,.85fr);gap:14px;align-items:stretch}
+.map-card{padding:0;overflow:hidden;min-height:610px;display:flex;flex-direction:column;min-width:0}
+.toolbar{padding:12px 14px;border-bottom:1px solid #e4edf2;display:flex;align-items:center;gap:9px;flex-wrap:wrap;background:linear-gradient(90deg,#ffffff,#f8fcfd)}
+input{min-width:190px}
+.map-wrap{position:relative;flex:1;min-height:505px;background:#fdfefe}
+.panel{padding:16px;min-height:610px;overflow:hidden;min-width:0}
+.sections{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+.section{background:#fff;border:1px solid #e4edf2;border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;min-height:auto;overflow:hidden;min-width:0}
+.chart-bars{display:grid;gap:8px}
+.status-line{display:grid;gap:9px;min-width:0}
+.progress-row{display:grid;grid-template-columns:minmax(92px,118px) minmax(70px,1fr) 56px;gap:9px;align-items:center;font-size:12px;color:#445f70;min-width:0}
+.rank-row{display:grid;grid-template-columns:minmax(145px,190px) minmax(120px,1fr) 64px;align-items:center;gap:10px;font-size:13px;cursor:pointer;border-radius:12px;padding:6px 8px;transition:background .12s ease,transform .12s ease,box-shadow .12s ease}
+.rank-label{font-weight:750;color:#18364a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.comparison-list{display:grid;grid-template-columns:repeat(2,minmax(280px,1fr));gap:10px}
+.compare-card{background:#f8fcfd;border:1px solid #e4edf2;border-radius:14px;padding:11px;cursor:pointer;min-width:0;overflow:hidden;transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease}
+.phase-row{display:grid;grid-template-columns:minmax(96px,126px) minmax(70px,1fr) 56px;gap:9px;align-items:center;font-size:12px;color:#445f70;margin-top:6px;min-width:0}
+.alert-list{display:grid;grid-template-columns:repeat(2,minmax(260px,1fr));gap:8px}
+.alert-card{display:flex;gap:10px;align-items:flex-start;background:#f8fcfd;border:1px solid #e4edf2;border-left:6px solid #00afd7;border-radius:14px;padding:10px 11px;cursor:pointer;min-width:0;overflow:hidden;transition:background .12s ease,transform .12s ease}
+th,td{padding:8px 9px;border-bottom:1px solid #e6eef2;text-align:left}
+.overview-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:8px;max-width:100%;overflow:hidden}
+.overview-card{background:#f7fbfd;border:1px solid #e4edf2;border-radius:16px;padding:11px;min-width:0;max-width:100%;overflow:hidden;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease}
+.mini-body{display:grid;grid-template-columns:70px minmax(0,1fr);gap:11px;align-items:center;margin-top:9px}
+.mini-ring{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(var(--celeste) 0deg,#e8f0f4 0deg);flex:0 0 auto}
+.mini-ring::before{content:"";position:absolute;width:47px;height:47px;border-radius:50%;background:#fff}
+.mini-ring span{position:relative;font-size:14px;font-weight:850;color:#063450}
+.gap-box{margin:10px 0 2px;background:#f7fbfd;border:1px solid #e4edf2;border-radius:13px;padding:10px;font-size:13px;font-weight:800;color:#063450;max-width:100%;overflow-wrap:anywhere}
+.municipality-cards{display:grid;grid-template-columns:repeat(4,minmax(210px,1fr));gap:12px;margin-bottom:12px}
+.municipality-card{background:#fff;border:1px solid #e4edf2;border-radius:18px;box-shadow:var(--shadow);padding:13px;display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;align-items:center;cursor:pointer;min-width:0;overflow:hidden;transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease}
+.municipality-card:hover,.overview-card:hover,.compare-card:hover,.alert-card:hover,.rank-row:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(10,42,70,.12)}
+.municipality-card.selected-card,.overview-card.selected-card,.compare-card.selected-card{border-color:#063c5c;box-shadow:0 12px 28px rgba(6,60,92,.16)}
+.donut{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(var(--celeste) 0deg,#e8f0f4 0deg)}
+.donut::before{content:"";width:56px;height:56px;border-radius:50%;background:#fff;position:absolute}
+.donut span{position:relative;font-size:17px;font-weight:900;color:#063450}
+.municipality-info{min-width:0}
+.municipality-title{font-size:17px;font-weight:900;color:#063450;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px}
+.municipality-status{font-size:11px;font-weight:850;text-transform:uppercase;letter-spacing:.35px;margin-bottom:7px}
+.municipality-gap{font-size:12px;font-weight:800;color:#45677a;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-phases{display:grid;gap:5px}
+.mini-phase{display:grid;grid-template-columns:42px minmax(40px,1fr) 36px;gap:6px;align-items:center;font-size:10px;color:#445f70;min-width:0}
+.mini-track{height:7px;border-radius:99px;background:#edf3f6;overflow:hidden}
+.mini-fill{height:100%;border-radius:99px;background:#00afd7}
+.overview-name,.compare-title,.alert-text{overflow-wrap:anywhere}
+.track,.rank-track,.mini-track{min-width:0}
+#summaryTable tbody tr{cursor:pointer}
+@media(max-width:1480px){.municipality-cards{grid-template-columns:repeat(2,minmax(240px,1fr))}.comparison-list{grid-template-columns:1fr}}
+@media(max-width:980px){.municipality-cards{grid-template-columns:1fr}}
+@media(max-width:700px){select,input,button{width:100%}}
+
 </style>
 </head>
 <body>
@@ -180,6 +234,7 @@ tr:hover td{background:#f8fcfd}
 
 <main class="container">
   <section class="kpis" id="kpis"></section>
+  <section class="municipality-cards" id="municipalityCards"></section>
 
   <section class="grid-main">
     <div class="map-card">
@@ -297,6 +352,21 @@ function gapText(v){
   const n = num(v);
   if(n===null) return "Sin dato integral";
   return `${fmtPct(n)} ejecutado / ${fmtPct(gapValue(n))} pendiente`;
+}
+function statusLabel(v){
+  const n = num(v);
+  if(n===null) return "Sin dato";
+  if(n < .30) return "Crítico";
+  if(n < .45) return "Bajo";
+  if(n < .60) return "Medio";
+  return "Alto";
+}
+function selectMunicipality(name){
+  selectedName = name;
+  renderSelectors();
+  renderAll();
+  const panel = document.getElementById("details");
+  if(panel) panel.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 function monitored(){
   return geojson.features.filter(f => f.properties.monitoreado)
@@ -438,6 +508,35 @@ function renderKpis(){
   ];
   document.getElementById("kpis").innerHTML=kpis.map(k=>`<div class="card kpi"><div class="label">${k[0]}</div><div class="value">${k[1]}</div><div class="note">${k[2]}</div></div>`).join("");
 }
+function miniPhase(label,value,color){
+  const w = num(value)===null ? 0 : Math.max(0,Math.min(100,value*100));
+  return `<div class="mini-phase"><span>${esc(label)}</span><div class="mini-track"><div class="mini-fill" style="width:${w}%;background:${color}"></div></div><b>${fmtPct(value,0)}</b></div>`;
+}
+function renderMunicipalityCards(){
+  const el = document.getElementById("municipalityCards");
+  if(!el) return;
+  el.innerHTML = monitored().map(f=>{
+    const p=f.properties;
+    const intg=p.ponderados.integral;
+    const deg=num(intg)===null ? 0 : Math.max(0,Math.min(360,intg*360));
+    const color=integralColor(intg);
+    const selected = p.municipio === selectedName ? " selected-card" : "";
+    return `<article class="municipality-card${selected}" data-name="${esc(p.municipio)}">
+      <div class="donut" style="background:conic-gradient(${color} ${deg}deg,#e8f0f4 0deg)"><span>${fmtPct(intg)}</span></div>
+      <div class="municipality-info">
+        <div class="municipality-title">${esc(p.municipio)}</div>
+        <div class="municipality-status" style="color:${color}">${esc(statusLabel(intg))}</div>
+        <div class="mini-phases">
+          ${miniPhase("Pre",p.indices.preoperativo,"#1bb7a5")}
+          ${miniPhase("Oper",p.indices.operativo,"#0079a9")}
+          ${miniPhase("Post",p.indices.post,"#f4b41a")}
+        </div>
+        <div class="municipality-gap">${esc(gapText(intg))}</div>
+      </div>
+    </article>`;
+  }).join("");
+  el.querySelectorAll(".municipality-card").forEach(card=>card.addEventListener("click",()=>selectMunicipality(card.dataset.name)));
+}
 function getSelectedFeature(){
   if(selectedName !== "__all" && selectedName !== "__mon") return geojson.features.find(f=>f.properties.municipio===selectedName) || null;
   return null;
@@ -485,7 +584,7 @@ function renderOverviewDetails(){
         const p=f.properties;
         const intg=p.ponderados.integral;
         const deg=num(intg)===null ? 0 : Math.max(0,Math.min(360,intg*360));
-        return `<div class="overview-card">
+        return `<div class="overview-card${p.municipio === selectedName ? " selected-card" : ""}" data-name="${esc(p.municipio)}">
           <div class="overview-name">${esc(p.municipio)}</div>
           <div class="overview-sub">${esc(p.gestor_cat || "Sin gestor")}</div>
           <div class="mini-body">
@@ -502,6 +601,7 @@ function renderOverviewDetails(){
     </div>
     <div class="overview-note">Los valores mostrados corresponden al índice preoperativo, índice operativo, índice post, resultado integral y brecha faltante de cada municipio monitoreado.</div>
   `;
+  details.querySelectorAll(".overview-card").forEach(card=>card.addEventListener("click",()=>selectMunicipality(card.dataset.name)));
 }
 function prettyDate(value){
   if(!value) return "Sin dato";
@@ -551,14 +651,16 @@ function renderRanking(){
   const rows=[...monitored()].sort((a,b)=>(b.properties.ponderados.integral||0)-(a.properties.ponderados.integral||0));
   document.getElementById("rankingChart").innerHTML=rows.map(f=>{
     const p=f.properties, v=p.ponderados.integral, w=num(v)===null?0:v*100, c=integralColor(v);
-    return `<div class="rank-row"><div class="rank-label"><span class="status-dot" style="background:${c}"></span>${esc(p.municipio)}</div><div class="rank-track"><div class="rank-fill" style="width:${w}%;background:${c}"></div></div><b>${fmtPct(v)}</b></div>`;
+    return `<div class="rank-row" data-name="${esc(p.municipio)}"><div class="rank-label"><span class="status-dot" style="background:${c}"></span>${esc(p.municipio)}</div><div class="rank-track"><div class="rank-fill" style="width:${w}%;background:${c}"></div></div><b>${fmtPct(v)}</b></div>`;
   }).join("");
+  document.querySelectorAll("#rankingChart .rank-row").forEach(row=>row.addEventListener("click",()=>selectMunicipality(row.dataset.name)));
 }
 function renderPhaseChart(){
-  document.getElementById("phaseChart").innerHTML=monitored().map(f=>{
+  const phaseEl = document.getElementById("phaseChart");
+  phaseEl.innerHTML=monitored().map(f=>{
     const p=f.properties;
     const intg = p.ponderados.integral;
-    return `<div class="compare-card">
+    return `<div class="compare-card${p.municipio === selectedName ? " selected-card" : ""}" data-name="${esc(p.municipio)}">
       <div class="compare-head">
         <div class="compare-title">${esc(p.municipio)}</div>
         <div class="compare-gap">${esc(gapText(intg))}</div>
@@ -569,6 +671,7 @@ function renderPhaseChart(){
       ${phaseRowColor("Resultado integral",intg,integralColor(intg))}
     </div>`;
   }).join("");
+  phaseEl.querySelectorAll(".compare-card").forEach(card=>card.addEventListener("click",()=>selectMunicipality(card.dataset.name)));
 }
 function hasIncompleteData(p){
   const core = [p.indices.preoperativo,p.indices.operativo,p.indices.post,p.ponderados.integral];
@@ -584,16 +687,16 @@ function buildAlerts(){
     const post=num(p.indices.post);
     const oper=num(p.indices.operativo);
     if(intg !== null && intg < .30){
-      alerts.push({tipo:"critico", titulo:"Resultado integral crítico", texto:`${p.municipio}: resultado integral menor al 30% (${fmtPct(intg)}).`});
+      alerts.push({tipo:"critico", municipio:p.municipio, titulo:"Resultado integral crítico", texto:`${p.municipio}: resultado integral menor al 30% (${fmtPct(intg)}).`});
     }
     if(post === null || post <= 0){
-      alerts.push({tipo:"post", titulo:"Sin avance post", texto:`${p.municipio}: índice post sin avance cargado (${fmtPct(post)}).`});
+      alerts.push({tipo:"post", municipio:p.municipio, titulo:"Sin avance post", texto:`${p.municipio}: índice post sin avance cargado (${fmtPct(post)}).`});
     }
     if(oper !== null && oper < .50){
-      alerts.push({tipo:"operativo", titulo:"Operativo menor al 50%", texto:`${p.municipio}: índice operativo por debajo del 50% (${fmtPct(oper)}).`});
+      alerts.push({tipo:"operativo", municipio:p.municipio, titulo:"Operativo menor al 50%", texto:`${p.municipio}: índice operativo por debajo del 50% (${fmtPct(oper)}).`});
     }
     if(hasIncompleteData(p)){
-      alerts.push({tipo:"datos", titulo:"Datos incompletos", texto:`${p.municipio}: existen campos o componentes sin dato.`});
+      alerts.push({tipo:"datos", municipio:p.municipio, titulo:"Datos incompletos", texto:`${p.municipio}: existen campos o componentes sin dato.`});
     }
   });
   return alerts;
@@ -607,8 +710,9 @@ function renderAlerts(){
   }
   el.innerHTML = alerts.map(a=>{
     const icon = a.tipo === "critico" ? "!" : a.tipo === "post" ? "P" : a.tipo === "operativo" ? "O" : "D";
-    return `<div class="alert-card ${a.tipo}"><div class="alert-icon">${icon}</div><div><div class="alert-title">${esc(a.titulo)}</div><div class="alert-text">${esc(a.texto)}</div></div></div>`;
+    return `<div class="alert-card ${a.tipo}" data-name="${esc(a.municipio || "")}"><div class="alert-icon">${icon}</div><div><div class="alert-title">${esc(a.titulo)}</div><div class="alert-text">${esc(a.texto)}</div></div></div>`;
   }).join("");
+  el.querySelectorAll(".alert-card[data-name]").forEach(card=>card.addEventListener("click",()=>{ if(card.dataset.name) selectMunicipality(card.dataset.name); }));
 }
 function tableSortValue(p, field){
   if(field==="municipio") return p.municipio || "";
@@ -657,11 +761,7 @@ function renderTable(){
       <td class="num"><b>${fmtPct(p.ponderados.integral)}</b></td>
     </tr>`;
   }).join("");
-  tbody.querySelectorAll("tr").forEach(tr=>tr.addEventListener("click",()=>{
-    selectedName=tr.dataset.name;
-    renderSelectors();
-    renderAll();
-  }));
+  tbody.querySelectorAll("tr").forEach(tr=>tr.addEventListener("click",()=>selectMunicipality(tr.dataset.name)));
   updateSortHeaders();
 }
 function exportCSV(){
@@ -683,7 +783,7 @@ function reportComponentRows(p, group){
     return `<tr><td>${esc(r.nombre)}</td><td>${fmtPct(dv,0)}</td></tr>`;
   }).join("");
   const title = group === "preoperativo" ? "Preoperativo" : group === "operativo" ? "Operativo" : "Post";
-  return `<h3>${title}</h3><table><tbody>${rows}</tbody></table>`;
+  return `<div class="report-section"><h3>${title}</h3><table><tbody>${rows}</tbody></table></div>`;
 }
 function municipalReportHtml(f){
   const p = f.properties;
@@ -742,12 +842,70 @@ function exportPDFReport(){
       .map svg{width:100%;height:100%}
       .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
       .summary div{border:1px solid #dbe8ee;border-radius:10px;padding:8px;background:#f8fcfd;font-size:12px}
-      table{width:100%;border-collapse:collapse;font-size:11px;margin-bottom:8px}
+      h2,h3{break-after:avoid;page-break-after:avoid}
+      table{width:100%;border-collapse:collapse;font-size:11px;margin-bottom:8px;break-inside:auto;page-break-inside:auto}
       th{background:#063c5c;color:#fff;text-align:left;padding:7px}
       td{border:1px solid #dbe8ee;padding:6px}
+      tr{break-inside:avoid;page-break-inside:avoid}
+      .report-section{break-inside:avoid;page-break-inside:avoid;margin-top:10px}
+      .report-section table{margin-top:4px}
       ul{font-size:12px;margin-top:6px}
       @media print{button{display:none}}
-    </style></head><body>
+    
+/* Rediseño gráfico interactivo: tarjetas circulares, elementos compactos y sin desbordes */
+.container{padding:18px 24px 28px;max-width:1780px;margin:auto}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(170px,1fr));gap:12px;margin-bottom:12px}
+.kpi{padding:14px 15px 13px;position:relative;overflow:hidden;min-width:0}
+.kpi .value{font-size:26px;font-weight:800;margin-top:6px;color:#062d42;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid-main{display:grid;grid-template-columns:minmax(620px,1.35fr) minmax(430px,.85fr);gap:14px;align-items:stretch}
+.map-card{padding:0;overflow:hidden;min-height:610px;display:flex;flex-direction:column;min-width:0}
+.toolbar{padding:12px 14px;border-bottom:1px solid #e4edf2;display:flex;align-items:center;gap:9px;flex-wrap:wrap;background:linear-gradient(90deg,#ffffff,#f8fcfd)}
+input{min-width:190px}
+.map-wrap{position:relative;flex:1;min-height:505px;background:#fdfefe}
+.panel{padding:16px;min-height:610px;overflow:hidden;min-width:0}
+.sections{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+.section{background:#fff;border:1px solid #e4edf2;border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;min-height:auto;overflow:hidden;min-width:0}
+.chart-bars{display:grid;gap:8px}
+.status-line{display:grid;gap:9px;min-width:0}
+.progress-row{display:grid;grid-template-columns:minmax(92px,118px) minmax(70px,1fr) 56px;gap:9px;align-items:center;font-size:12px;color:#445f70;min-width:0}
+.rank-row{display:grid;grid-template-columns:minmax(145px,190px) minmax(120px,1fr) 64px;align-items:center;gap:10px;font-size:13px;cursor:pointer;border-radius:12px;padding:6px 8px;transition:background .12s ease,transform .12s ease,box-shadow .12s ease}
+.rank-label{font-weight:750;color:#18364a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.comparison-list{display:grid;grid-template-columns:repeat(2,minmax(280px,1fr));gap:10px}
+.compare-card{background:#f8fcfd;border:1px solid #e4edf2;border-radius:14px;padding:11px;cursor:pointer;min-width:0;overflow:hidden;transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease}
+.phase-row{display:grid;grid-template-columns:minmax(96px,126px) minmax(70px,1fr) 56px;gap:9px;align-items:center;font-size:12px;color:#445f70;margin-top:6px;min-width:0}
+.alert-list{display:grid;grid-template-columns:repeat(2,minmax(260px,1fr));gap:8px}
+.alert-card{display:flex;gap:10px;align-items:flex-start;background:#f8fcfd;border:1px solid #e4edf2;border-left:6px solid #00afd7;border-radius:14px;padding:10px 11px;cursor:pointer;min-width:0;overflow:hidden;transition:background .12s ease,transform .12s ease}
+th,td{padding:8px 9px;border-bottom:1px solid #e6eef2;text-align:left}
+.overview-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:8px;max-width:100%;overflow:hidden}
+.overview-card{background:#f7fbfd;border:1px solid #e4edf2;border-radius:16px;padding:11px;min-width:0;max-width:100%;overflow:hidden;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease}
+.mini-body{display:grid;grid-template-columns:70px minmax(0,1fr);gap:11px;align-items:center;margin-top:9px}
+.mini-ring{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(var(--celeste) 0deg,#e8f0f4 0deg);flex:0 0 auto}
+.mini-ring::before{content:"";position:absolute;width:47px;height:47px;border-radius:50%;background:#fff}
+.mini-ring span{position:relative;font-size:14px;font-weight:850;color:#063450}
+.gap-box{margin:10px 0 2px;background:#f7fbfd;border:1px solid #e4edf2;border-radius:13px;padding:10px;font-size:13px;font-weight:800;color:#063450;max-width:100%;overflow-wrap:anywhere}
+.municipality-cards{display:grid;grid-template-columns:repeat(4,minmax(210px,1fr));gap:12px;margin-bottom:12px}
+.municipality-card{background:#fff;border:1px solid #e4edf2;border-radius:18px;box-shadow:var(--shadow);padding:13px;display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;align-items:center;cursor:pointer;min-width:0;overflow:hidden;transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease}
+.municipality-card:hover,.overview-card:hover,.compare-card:hover,.alert-card:hover,.rank-row:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(10,42,70,.12)}
+.municipality-card.selected-card,.overview-card.selected-card,.compare-card.selected-card{border-color:#063c5c;box-shadow:0 12px 28px rgba(6,60,92,.16)}
+.donut{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(var(--celeste) 0deg,#e8f0f4 0deg)}
+.donut::before{content:"";width:56px;height:56px;border-radius:50%;background:#fff;position:absolute}
+.donut span{position:relative;font-size:17px;font-weight:900;color:#063450}
+.municipality-info{min-width:0}
+.municipality-title{font-size:17px;font-weight:900;color:#063450;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px}
+.municipality-status{font-size:11px;font-weight:850;text-transform:uppercase;letter-spacing:.35px;margin-bottom:7px}
+.municipality-gap{font-size:12px;font-weight:800;color:#45677a;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-phases{display:grid;gap:5px}
+.mini-phase{display:grid;grid-template-columns:42px minmax(40px,1fr) 36px;gap:6px;align-items:center;font-size:10px;color:#445f70;min-width:0}
+.mini-track{height:7px;border-radius:99px;background:#edf3f6;overflow:hidden}
+.mini-fill{height:100%;border-radius:99px;background:#00afd7}
+.overview-name,.compare-title,.alert-text{overflow-wrap:anywhere}
+.track,.rank-track,.mini-track{min-width:0}
+#summaryTable tbody tr{cursor:pointer}
+@media(max-width:1480px){.municipality-cards{grid-template-columns:repeat(2,minmax(240px,1fr))}.comparison-list{grid-template-columns:1fr}}
+@media(max-width:980px){.municipality-cards{grid-template-columns:1fr}}
+@media(max-width:700px){select,input,button{width:100%}}
+
+</style></head><body>
     <header>
       <div><h1>Dashboard de avance catastral 2026</h1><div class="sub">${esc(title)}</div></div>
       <img src="${logoSrc}" alt="ACC">
@@ -767,6 +925,7 @@ function exportPDFReport(){
 }
 function renderAll(){
   renderKpis();
+  renderMunicipalityCards();
   renderMap();
   renderDetails(getSelectedFeature());
   renderRanking();
