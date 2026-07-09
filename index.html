@@ -219,6 +219,355 @@ th,td{padding:8px 9px;border-bottom:1px solid #e6eef2;text-align:left}
 @media(max-width:980px){.municipality-cards{grid-template-columns:1fr}}
 @media(max-width:700px){select,input,button{width:100%}}
 
+
+/* Vista móvil tipo feed vertical: sin desbordes laterales y con navegación por roll vertical */
+@media(max-width:760px){
+  html{
+    width:100%;
+    max-width:100%;
+    overflow-x:hidden;
+    scroll-behavior:smooth;
+  }
+  body{
+    width:100%;
+    max-width:100%;
+    overflow-x:hidden;
+    background:linear-gradient(180deg,#f7fbfd 0%,#eef5f8 100%);
+  }
+  header{
+    position:relative;
+    top:auto;
+    display:block;
+    width:100%;
+    padding:18px 16px;
+    box-shadow:0 2px 14px rgba(12,51,80,.08);
+  }
+  .brand{
+    width:100%;
+    min-width:0;
+    display:grid;
+    grid-template-columns:105px minmax(0,1fr);
+    align-items:center;
+    gap:14px;
+  }
+  .brand img{
+    width:100%;
+    height:auto;
+    max-height:74px;
+    object-fit:contain;
+  }
+  h1{
+    font-size:24px;
+    line-height:1.08;
+    margin:0 0 8px;
+  }
+  .subtitle{
+    font-size:12px;
+    line-height:1.34;
+    max-width:100%;
+  }
+  .container{
+    width:100%;
+    max-width:100%;
+    padding:12px;
+    overflow-x:hidden;
+    scroll-snap-type:y proximity;
+  }
+  .kpis,
+  .municipality-cards,
+  .grid-main,
+  .sections,
+  .comparison-list,
+  .alert-list,
+  .overview-grid,
+  .meta-grid{
+    width:100%;
+    max-width:100%;
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    gap:12px !important;
+  }
+  .kpis,
+  .municipality-cards{
+    margin-bottom:12px;
+  }
+  .card,
+  .kpi,
+  .municipality-card,
+  .map-card,
+  .panel,
+  .section,
+  .overview-card,
+  .compare-card,
+  .alert-card{
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    overflow:hidden;
+    scroll-snap-align:start;
+  }
+  .kpi{
+    min-height:128px;
+    border-radius:22px;
+    padding:18px;
+  }
+  .kpi .label{
+    font-size:12px;
+    line-height:1.15;
+  }
+  .kpi .value{
+    font-size:32px;
+    white-space:normal;
+    overflow:visible;
+  }
+  .kpi .note{
+    font-size:13px;
+    line-height:1.22;
+    overflow-wrap:anywhere;
+  }
+  .municipality-card{
+    min-height:180px;
+    border-radius:24px;
+    padding:18px;
+    grid-template-columns:108px minmax(0,1fr);
+    gap:16px;
+    align-items:center;
+  }
+  .donut{
+    width:108px;
+    height:108px;
+  }
+  .donut::before{
+    width:72px;
+    height:72px;
+  }
+  .donut span{
+    font-size:21px;
+  }
+  .municipality-title{
+    font-size:22px;
+    line-height:1.05;
+    white-space:normal;
+  }
+  .municipality-status{
+    font-size:12px;
+    margin-bottom:8px;
+  }
+  .mini-phase{
+    grid-template-columns:42px minmax(0,1fr) 42px;
+    font-size:12px;
+    gap:7px;
+  }
+  .mini-track{
+    height:9px;
+  }
+  .municipality-gap{
+    font-size:14px;
+    line-height:1.25;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+  .toolbar{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:9px;
+    padding:12px;
+  }
+  select,
+  input,
+  button{
+    width:100% !important;
+    min-width:0 !important;
+    height:44px;
+    font-size:13px;
+  }
+  .map-card{
+    min-height:calc(100vh - 24px);
+    border-radius:24px;
+  }
+  .map-wrap{
+    min-height:calc(100vh - 285px);
+  }
+  #mapSvg{
+    min-height:calc(100vh - 285px);
+  }
+  .legend{
+    left:10px;
+    bottom:10px;
+    max-width:calc(100% - 20px);
+    padding:10px;
+  }
+  .panel{
+    min-height:auto;
+    border-radius:24px;
+    padding:16px;
+  }
+  .panel h2,
+  .section h2{
+    font-size:17px;
+    line-height:1.15;
+  }
+  .detail-title{
+    font-size:25px;
+    line-height:1.08;
+  }
+  .score-ring{
+    grid-template-columns:120px minmax(0,1fr);
+    gap:12px;
+  }
+  .ring{
+    width:118px;
+    height:118px;
+  }
+  .ring::before{
+    width:80px;
+    height:80px;
+  }
+  .ring span{
+    font-size:22px;
+  }
+  .progress-row,
+  .phase-row{
+    grid-template-columns:minmax(86px,110px) minmax(0,1fr) 50px;
+    gap:8px;
+    font-size:12px;
+  }
+  .component-grid{
+    max-height:none;
+    overflow:visible;
+    padding-right:0;
+  }
+  .component-row{
+    grid-template-columns:minmax(112px,1fr) minmax(80px,1.2fr) 44px;
+    font-size:12px;
+  }
+  .overview-card{
+    border-radius:22px;
+    padding:14px;
+  }
+  .overview-name{
+    font-size:18px;
+  }
+  .mini-body{
+    grid-template-columns:86px minmax(0,1fr);
+    gap:12px;
+  }
+  .mini-ring{
+    width:86px;
+    height:86px;
+  }
+  .mini-ring::before{
+    width:58px;
+    height:58px;
+  }
+  .mini-ring span{
+    font-size:17px;
+  }
+  .gap-box{
+    font-size:14px;
+    line-height:1.25;
+  }
+  .section{
+    border-radius:24px;
+    padding:16px;
+  }
+  .rank-row{
+    grid-template-columns:minmax(128px,1fr) minmax(80px,1.2fr) 54px;
+    gap:8px;
+    padding:9px 8px;
+  }
+  .rank-label{
+    font-size:13px;
+  }
+  .rank-track{
+    height:20px;
+  }
+  .compare-card{
+    border-radius:20px;
+    padding:14px;
+  }
+  .compare-head{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:4px;
+  }
+  .compare-title{
+    font-size:16px;
+  }
+  .compare-gap{
+    text-align:left;
+    font-size:12px;
+  }
+  .alert-card{
+    border-radius:18px;
+    padding:12px;
+  }
+  .alert-text{
+    font-size:13px;
+    line-height:1.25;
+  }
+  .section.full > div[style*="overflow:auto"]{
+    overflow-x:auto !important;
+    max-width:100%;
+    -webkit-overflow-scrolling:touch;
+  }
+  table{
+    min-width:720px;
+  }
+  th,td{
+    padding:8px;
+    font-size:11px;
+  }
+  .footer{
+    display:grid;
+    grid-template-columns:1fr;
+    font-size:11px;
+  }
+  .page-signature{
+    text-align:center;
+    margin:14px 0 4px;
+  }
+}
+
+/* Móviles muy estrechos */
+@media(max-width:420px){
+  .brand{
+    grid-template-columns:92px minmax(0,1fr);
+    gap:12px;
+  }
+  h1{
+    font-size:22px;
+  }
+  .municipality-card{
+    grid-template-columns:96px minmax(0,1fr);
+    padding:16px;
+  }
+  .donut{
+    width:96px;
+    height:96px;
+  }
+  .donut::before{
+    width:64px;
+    height:64px;
+  }
+  .donut span{
+    font-size:19px;
+  }
+  .municipality-title{
+    font-size:20px;
+  }
+  .score-ring{
+    grid-template-columns:1fr;
+  }
+  .ring{
+    margin:auto;
+  }
+  .component-row{
+    grid-template-columns:1fr;
+    gap:5px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -904,6 +1253,355 @@ th,td{padding:8px 9px;border-bottom:1px solid #e6eef2;text-align:left}
 @media(max-width:1480px){.municipality-cards{grid-template-columns:repeat(2,minmax(240px,1fr))}.comparison-list{grid-template-columns:1fr}}
 @media(max-width:980px){.municipality-cards{grid-template-columns:1fr}}
 @media(max-width:700px){select,input,button{width:100%}}
+
+
+/* Vista móvil tipo feed vertical: sin desbordes laterales y con navegación por roll vertical */
+@media(max-width:760px){
+  html{
+    width:100%;
+    max-width:100%;
+    overflow-x:hidden;
+    scroll-behavior:smooth;
+  }
+  body{
+    width:100%;
+    max-width:100%;
+    overflow-x:hidden;
+    background:linear-gradient(180deg,#f7fbfd 0%,#eef5f8 100%);
+  }
+  header{
+    position:relative;
+    top:auto;
+    display:block;
+    width:100%;
+    padding:18px 16px;
+    box-shadow:0 2px 14px rgba(12,51,80,.08);
+  }
+  .brand{
+    width:100%;
+    min-width:0;
+    display:grid;
+    grid-template-columns:105px minmax(0,1fr);
+    align-items:center;
+    gap:14px;
+  }
+  .brand img{
+    width:100%;
+    height:auto;
+    max-height:74px;
+    object-fit:contain;
+  }
+  h1{
+    font-size:24px;
+    line-height:1.08;
+    margin:0 0 8px;
+  }
+  .subtitle{
+    font-size:12px;
+    line-height:1.34;
+    max-width:100%;
+  }
+  .container{
+    width:100%;
+    max-width:100%;
+    padding:12px;
+    overflow-x:hidden;
+    scroll-snap-type:y proximity;
+  }
+  .kpis,
+  .municipality-cards,
+  .grid-main,
+  .sections,
+  .comparison-list,
+  .alert-list,
+  .overview-grid,
+  .meta-grid{
+    width:100%;
+    max-width:100%;
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    gap:12px !important;
+  }
+  .kpis,
+  .municipality-cards{
+    margin-bottom:12px;
+  }
+  .card,
+  .kpi,
+  .municipality-card,
+  .map-card,
+  .panel,
+  .section,
+  .overview-card,
+  .compare-card,
+  .alert-card{
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    overflow:hidden;
+    scroll-snap-align:start;
+  }
+  .kpi{
+    min-height:128px;
+    border-radius:22px;
+    padding:18px;
+  }
+  .kpi .label{
+    font-size:12px;
+    line-height:1.15;
+  }
+  .kpi .value{
+    font-size:32px;
+    white-space:normal;
+    overflow:visible;
+  }
+  .kpi .note{
+    font-size:13px;
+    line-height:1.22;
+    overflow-wrap:anywhere;
+  }
+  .municipality-card{
+    min-height:180px;
+    border-radius:24px;
+    padding:18px;
+    grid-template-columns:108px minmax(0,1fr);
+    gap:16px;
+    align-items:center;
+  }
+  .donut{
+    width:108px;
+    height:108px;
+  }
+  .donut::before{
+    width:72px;
+    height:72px;
+  }
+  .donut span{
+    font-size:21px;
+  }
+  .municipality-title{
+    font-size:22px;
+    line-height:1.05;
+    white-space:normal;
+  }
+  .municipality-status{
+    font-size:12px;
+    margin-bottom:8px;
+  }
+  .mini-phase{
+    grid-template-columns:42px minmax(0,1fr) 42px;
+    font-size:12px;
+    gap:7px;
+  }
+  .mini-track{
+    height:9px;
+  }
+  .municipality-gap{
+    font-size:14px;
+    line-height:1.25;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+  .toolbar{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:9px;
+    padding:12px;
+  }
+  select,
+  input,
+  button{
+    width:100% !important;
+    min-width:0 !important;
+    height:44px;
+    font-size:13px;
+  }
+  .map-card{
+    min-height:calc(100vh - 24px);
+    border-radius:24px;
+  }
+  .map-wrap{
+    min-height:calc(100vh - 285px);
+  }
+  #mapSvg{
+    min-height:calc(100vh - 285px);
+  }
+  .legend{
+    left:10px;
+    bottom:10px;
+    max-width:calc(100% - 20px);
+    padding:10px;
+  }
+  .panel{
+    min-height:auto;
+    border-radius:24px;
+    padding:16px;
+  }
+  .panel h2,
+  .section h2{
+    font-size:17px;
+    line-height:1.15;
+  }
+  .detail-title{
+    font-size:25px;
+    line-height:1.08;
+  }
+  .score-ring{
+    grid-template-columns:120px minmax(0,1fr);
+    gap:12px;
+  }
+  .ring{
+    width:118px;
+    height:118px;
+  }
+  .ring::before{
+    width:80px;
+    height:80px;
+  }
+  .ring span{
+    font-size:22px;
+  }
+  .progress-row,
+  .phase-row{
+    grid-template-columns:minmax(86px,110px) minmax(0,1fr) 50px;
+    gap:8px;
+    font-size:12px;
+  }
+  .component-grid{
+    max-height:none;
+    overflow:visible;
+    padding-right:0;
+  }
+  .component-row{
+    grid-template-columns:minmax(112px,1fr) minmax(80px,1.2fr) 44px;
+    font-size:12px;
+  }
+  .overview-card{
+    border-radius:22px;
+    padding:14px;
+  }
+  .overview-name{
+    font-size:18px;
+  }
+  .mini-body{
+    grid-template-columns:86px minmax(0,1fr);
+    gap:12px;
+  }
+  .mini-ring{
+    width:86px;
+    height:86px;
+  }
+  .mini-ring::before{
+    width:58px;
+    height:58px;
+  }
+  .mini-ring span{
+    font-size:17px;
+  }
+  .gap-box{
+    font-size:14px;
+    line-height:1.25;
+  }
+  .section{
+    border-radius:24px;
+    padding:16px;
+  }
+  .rank-row{
+    grid-template-columns:minmax(128px,1fr) minmax(80px,1.2fr) 54px;
+    gap:8px;
+    padding:9px 8px;
+  }
+  .rank-label{
+    font-size:13px;
+  }
+  .rank-track{
+    height:20px;
+  }
+  .compare-card{
+    border-radius:20px;
+    padding:14px;
+  }
+  .compare-head{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:4px;
+  }
+  .compare-title{
+    font-size:16px;
+  }
+  .compare-gap{
+    text-align:left;
+    font-size:12px;
+  }
+  .alert-card{
+    border-radius:18px;
+    padding:12px;
+  }
+  .alert-text{
+    font-size:13px;
+    line-height:1.25;
+  }
+  .section.full > div[style*="overflow:auto"]{
+    overflow-x:auto !important;
+    max-width:100%;
+    -webkit-overflow-scrolling:touch;
+  }
+  table{
+    min-width:720px;
+  }
+  th,td{
+    padding:8px;
+    font-size:11px;
+  }
+  .footer{
+    display:grid;
+    grid-template-columns:1fr;
+    font-size:11px;
+  }
+  .page-signature{
+    text-align:center;
+    margin:14px 0 4px;
+  }
+}
+
+/* Móviles muy estrechos */
+@media(max-width:420px){
+  .brand{
+    grid-template-columns:92px minmax(0,1fr);
+    gap:12px;
+  }
+  h1{
+    font-size:22px;
+  }
+  .municipality-card{
+    grid-template-columns:96px minmax(0,1fr);
+    padding:16px;
+  }
+  .donut{
+    width:96px;
+    height:96px;
+  }
+  .donut::before{
+    width:64px;
+    height:64px;
+  }
+  .donut span{
+    font-size:19px;
+  }
+  .municipality-title{
+    font-size:20px;
+  }
+  .score-ring{
+    grid-template-columns:1fr;
+  }
+  .ring{
+    margin:auto;
+  }
+  .component-row{
+    grid-template-columns:1fr;
+    gap:5px;
+  }
+}
 
 </style></head><body>
     <header>
