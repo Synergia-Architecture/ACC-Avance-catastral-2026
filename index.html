@@ -512,7 +512,7 @@ th,td{padding:8px 9px;border-bottom:1px solid #e6eef2;text-align:left}
     -webkit-overflow-scrolling:touch;
   }
   table{
-    min-width:720px;
+    min-width:900px;
   }
   th,td{
     padding:8px;
@@ -568,6 +568,110 @@ th,td{padding:8px 9px;border-bottom:1px solid #e6eef2;text-align:left}
   }
 }
 
+
+/* Minimal desktop layout: map visible first, filters in collapsible drawer */
+.filter-drawer{border-bottom:1px solid #e4edf2;background:linear-gradient(90deg,#ffffff,#f8fcfd)}
+.filter-drawer summary{cursor:pointer;list-style:none;padding:12px 16px;font-weight:850;color:#063450;display:flex;align-items:center;justify-content:space-between}
+.filter-drawer summary::-webkit-details-marker{display:none}
+.filter-drawer summary::after{content:"▾";font-size:13px;color:#607381}
+.filter-drawer[open] summary::after{content:"▴"}
+.filter-drawer .toolbar{border-bottom:0;padding-top:0}
+.kpis{grid-template-columns:repeat(5,minmax(160px,1fr));gap:10px;margin-bottom:10px}
+.kpi{min-height:104px}
+.municipality-cards{grid-template-columns:repeat(4,minmax(220px,1fr));gap:10px;margin-bottom:10px}
+.compact-card{grid-template-columns:72px minmax(0,1fr)}
+.compact-card .donut{width:72px;height:72px}
+.compact-card .donut::before{width:48px;height:48px}
+.grid-main{grid-template-columns:minmax(700px,1.35fr) minmax(360px,.65fr);gap:12px}
+.map-card{min-height:690px}
+.map-wrap{min-height:625px}
+.panel{min-height:690px;max-height:690px;overflow:auto}
+.sections{margin-top:12px}
+@media(min-width:1181px){.sections{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.section.full{grid-column:1/-1}}
+@media(max-width:1180px){.panel{max-height:none}}
+@media(max-width:760px){.filter-drawer summary{padding:12px}.map-card,.panel{min-height:auto;max-height:none}.map-wrap{min-height:520px}.kpis{grid-template-columns:minmax(0,1fr)!important}.municipality-cards{grid-template-columns:minmax(0,1fr)!important}}
+
+
+/* Ajustes v2: KPIs solicitados, referencia con más color y por actualizar en teal al 50% */
+.kpis{grid-template-columns:repeat(6,minmax(145px,1fr));gap:10px}
+.kpi .value{font-size:25px}
+.kpi .note{line-height:1.25;overflow-wrap:anywhere}
+@media(max-width:1280px){.kpis{grid-template-columns:repeat(3,minmax(180px,1fr))}}
+@media(max-width:760px){.kpis{grid-template-columns:minmax(0,1fr)!important}.kpi .value{font-size:32px}}
+
+
+/* Ajustes v3: mejor lectura de filtros, actualizado más verde y por actualizar más transparente */
+.feature.filtered-match{
+  stroke:#052f3d;
+  stroke-width:1.75;
+  filter:drop-shadow(0 2px 4px rgba(0,36,50,.45));
+}
+.feature.filtered-match:hover{
+  stroke:#001f2b;
+  stroke-width:2.3;
+}
+.feature.selected{
+  stroke:#031923;
+  stroke-width:2.7;
+  filter:drop-shadow(0 3px 6px rgba(0,26,40,.55));
+}
+.legend .swatch{
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);
+}
+
+
+/* Ajustes v4: KPIs interactivos, gestor filtrado visible y botón superior */
+.top-reset-button{
+  height:38px;
+  border:1px solid #d7e4eb;
+  border-radius:12px;
+  padding:0 14px;
+  background:#f8fbfc;
+  color:#063450;
+  font:800 13px "Segoe UI",sans-serif;
+  cursor:pointer;
+  white-space:nowrap;
+}
+.top-reset-button:hover{
+  background:#eef7fa;
+}
+.kpi-action{
+  cursor:pointer;
+  transition:transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+}
+.kpi-action:hover{
+  transform:translateY(-1px);
+  box-shadow:0 14px 30px rgba(6,60,92,.14);
+  border-color:#9ed7e8;
+}
+.kpi-active{
+  border-color:#063c5c!important;
+  box-shadow:0 14px 30px rgba(6,60,92,.18)!important;
+}
+.feature.gestor-match{
+  stroke:#003544;
+  stroke-width:1.65;
+  filter:drop-shadow(0 2px 4px rgba(0,38,50,.40));
+}
+.feature.filtered-match{
+  stroke:#001f2b;
+  stroke-width:2;
+  filter:drop-shadow(0 3px 6px rgba(0,36,50,.55));
+}
+@media(max-width:760px){
+  header{
+    gap:10px;
+  }
+  .top-reset-button{
+    width:100%;
+    margin-top:10px;
+  }
+  .kpis,.municipality-cards,.grid-main,.sections{
+    max-width:100%;
+    overflow:hidden;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -576,9 +680,10 @@ th,td{padding:8px 9px;border-bottom:1px solid #e6eef2;text-align:left}
     <img src="./ACC_logo.jpg" alt="Agencia Catastral de Cundinamarca">
     <div>
       <h1>Dashboard de avance catastral 2026</h1>
-      <div class="subtitle">Seguimiento interactivo de Cogua, Venecia, Pulí y Guayabal de Síquima sobre la división político-administrativa de Cundinamarca.</div>
+      <div class="subtitle">Seguimiento interactivo de municipios actualizados sobre la división político-administrativa de Cundinamarca.</div>
     </div>
   </div>
+  <button id="topResetBtn" class="top-reset-button" type="button">Restablecer vista</button>
 </header>
 
 <main class="container">
@@ -587,12 +692,20 @@ th,td{padding:8px 9px;border-bottom:1px solid #e6eef2;text-align:left}
 
   <section class="grid-main">
     <div class="map-card">
-      <div class="toolbar">
+      <details class="filter-drawer">
+        <summary>Filtros y exportación</summary>
+        <div class="toolbar">
         <select id="municipioSelect" aria-label="Municipio">
           <option value="__all">Todos los municipios</option>
         </select>
         <select id="gestorSelect" aria-label="Gestor catastral">
           <option value="__all">Todos los gestores</option>
+        </select>
+        <select id="yearSelect" aria-label="Año">
+          <option value="__all">Todos los años</option>
+        </select>
+        <select id="zoneSelect" aria-label="Zona">
+          <option value="__all">Todas las zonas</option>
         </select>
         <select id="mapMode" aria-label="Modo de mapa">
           <option value="integral" selected>Resultado integral</option>
@@ -602,7 +715,8 @@ th,td{padding:8px 9px;border-bottom:1px solid #e6eef2;text-align:left}
         <button id="resetBtn">Restablecer</button>
         <button class="primary" id="exportBtn">Exportar CSV</button>
         <button class="secondary" id="pdfBtn">Exportar PDF</button>
-      </div>
+        </div>
+      </details>
       <div class="map-wrap">
         <svg id="mapSvg" viewBox="0 0 1000 700" role="img" aria-label="Mapa de Cundinamarca"></svg>
         <div class="tooltip" id="tooltip"></div>
@@ -622,7 +736,7 @@ th,td{padding:8px 9px;border-bottom:1px solid #e6eef2;text-align:left}
     <div class="section">
       <h2>Comparativo por fase</h2>
       <div class="comparison-list" id="phaseChart"></div>
-      <div class="small-note">Incluye Preoperativo, Operativo, Post y Resultado integral para los cuatro municipios monitoreados.</div>
+      <div class="small-note">Incluye Preoperativo, Operativo, Post y Resultado integral para los municipios actualizados.</div>
     </div>
     <div class="section full">
       <h2>Alertas de seguimiento</h2>
@@ -636,6 +750,8 @@ th,td{padding:8px 9px;border-bottom:1px solid #e6eef2;text-align:left}
             <tr>
               <th class="sortable" data-sort="municipio">Municipio <span class="sort-arrow"></span></th>
               <th class="sortable" data-sort="gestor">Gestor catastral <span class="sort-arrow"></span></th>
+              <th class="sortable" data-sort="anio">Año <span class="sort-arrow"></span></th>
+              <th class="sortable" data-sort="zona">Zona <span class="sort-arrow"></span></th>
               <th class="sortable" data-sort="pre">Índice preoperativo <span class="sort-arrow"></span></th>
               <th class="sortable" data-sort="oper">Índice operativo <span class="sort-arrow"></span></th>
               <th class="sortable" data-sort="post">Índice post <span class="sort-arrow"></span></th>
@@ -647,7 +763,7 @@ th,td{padding:8px 9px;border-bottom:1px solid #e6eef2;text-align:left}
       </div>
       <div class="footer">
         <span>Municipios del mapa: <b id="totalMunicipios"></b></span>
-        <span>Los municipios sin avance cargado se mantienen como referencia territorial y de gestor catastral.</span>
+        <span>Los municipios sin avance cargado se mantienen como otros gestores y de gestor catastral.</span>
       </div>
     </div>
   </section>
@@ -658,11 +774,14 @@ th,td{padding:8px 9px;border-bottom:1px solid #e6eef2;text-align:left}
 <script>
 const DATA = window.ACC_DASHBOARD_DATA;
 const geojson = DATA.geojson;
-const monitoredOrder = ["Cogua","Venecia","Pulí","Guayabal De Síquima"];
+const monitoredOrder = DATA.metadata.monitored_municipalities || DATA.metadata.updated_municipalities || [];
 let selectedName = "__all";
 let mapMode = "integral";
 let gestorFilter = "__all";
+let yearFilter = "2026";
+let zoneFilter = "__all";
 let searchTerm = "";
+let quickFilter = "__none";
 let tableSort = {field:"integral", dir:"desc"};
 const W = 1000, H = 700, PAD = 28;
 const gestorColors = {
@@ -717,25 +836,147 @@ function selectMunicipality(name){
   const panel = document.getElementById("details");
   if(panel) panel.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
-function monitored(){
-  return geojson.features.filter(f => f.properties.monitoreado)
-    .sort((a,b)=> monitoredOrder.indexOf(a.properties.municipio)-monitoredOrder.indexOf(b.properties.municipio));
+function updatedFeatures(){
+  return geojson.features.filter(f => f.properties.actualizado || f.properties.monitoreado)
+    .sort((a,b)=>{
+      const ia = monitoredOrder.indexOf(a.properties.excel_municipio || a.properties.municipio);
+      const ib = monitoredOrder.indexOf(b.properties.excel_municipio || b.properties.municipio);
+      if(ia !== -1 || ib !== -1) return (ia === -1 ? 9999 : ia) - (ib === -1 ? 9999 : ib);
+      return a.properties.municipio.localeCompare(b.properties.municipio,"es");
+    });
 }
+function monitored(){ return updatedFeatures(); }
 function gestores(){
   return [...new Set(geojson.features.map(f=>f.properties.gestor_cat).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es"));
 }
+function years(){
+  return [...new Set(updatedFeatures().map(f=>f.properties.anio).filter(Boolean))].sort((a,b)=>String(a).localeCompare(String(b),"es"));
+}
+function zones(){
+  return [...new Set(updatedFeatures().map(f=>f.properties.zona).filter(Boolean))].sort((a,b)=>String(a).localeCompare(String(b),"es"));
+}
+
+function isUpdatedFeature(f){
+  const p=f.properties;
+  return !!(p.actualizado || p.monitoreado);
+}
+function isDeptGestor(p){
+  return String(p.gestor_cat || "").toUpperCase() === "DEPARTAMENTO DE CUNDINAMARCA";
+}
+function isPorActualizar(f){
+  const p=f.properties;
+  return isDeptGestor(p) && !isUpdatedFeature(f);
+}
+function filterMatchNoSelect(f){
+  const p=f.properties;
+  const q = searchTerm.trim().toLowerCase();
+  const okSearch = !q || [p.municipio,p.excel_municipio,p.gestor_cat,p.gestor_con,p.anio,p.zona].join(" ").toLowerCase().includes(q);
+  const okGestor = gestorFilter === "__all" || p.gestor_cat === gestorFilter;
+  const okYear = yearFilter === "__all" || String(p.anio || "") === yearFilter;
+  const okZone = zoneFilter === "__all" || String(p.zona || "") === zoneFilter;
+  return okSearch && okGestor && okYear && okZone && quickFilterMatch(f);
+}
+function filteredUpdatedFeatures(){
+  return updatedFeatures().filter(filterMatchNoSelect);
+}
+function completedPreviousFeatures(){
+  return updatedFeatures().filter(f=>{
+    const p=f.properties;
+    return String(p.anio || "") !== "2026" && num(p.ponderados?.integral) !== null && p.ponderados.integral >= .999;
+  });
+}
+function porActualizarDeptCount(){
+  return geojson.features.filter(isPorActualizar).length;
+}
+
+function deptTotalCount(){
+  return geojson.features.filter(f=>isDeptGestor(f.properties)).length;
+}
+function updatedZoneCount(zoneName){
+  return updatedFeatures().filter(f=>String(f.properties.zona || "").toUpperCase() === String(zoneName).toUpperCase()).length;
+}
+function activeYearLabel(){
+  return yearFilter === "__all" ? "Todos los años" : yearFilter;
+}
+function quickFilterMatch(f){
+  const p=f.properties;
+  if(quickFilter === "__none") return true;
+  if(quickFilter === "updated2026") return isUpdatedFeature(f) && String(p.anio || "") === "2026";
+  if(quickFilter === "dept") return isDeptGestor(p);
+  if(quickFilter === "porActualizar") return isPorActualizar(f);
+  if(quickFilter === "updatedUrbanRural") return isUpdatedFeature(f) && String(p.anio || "") === "2024-2025" && String(p.zona || "").toUpperCase() === "URBANO - RURAL";
+  if(quickFilter === "updatedUrban") return isUpdatedFeature(f) && String(p.anio || "") === "2024-2025" && String(p.zona || "").toUpperCase() === "URBANO";
+  return true;
+}
+function clearQuickFilter(){
+  quickFilter = "__none";
+}
+function applyQuickFilter(type){
+  quickFilter = type;
+  searchTerm = "";
+  const si = document.getElementById("searchInput");
+  if(si) si.value = "";
+  selectedName = "__all";
+  mapMode = "integral";
+  if(type === "updated2026"){
+    yearFilter = "2026";
+    zoneFilter = "__all";
+    gestorFilter = "__all";
+    selectedName = "__mon";
+  } else if(type === "dept"){
+    yearFilter = "__all";
+    zoneFilter = "__all";
+    gestorFilter = "DEPARTAMENTO DE CUNDINAMARCA";
+  } else if(type === "porActualizar"){
+    yearFilter = "__all";
+    zoneFilter = "__all";
+    gestorFilter = "DEPARTAMENTO DE CUNDINAMARCA";
+  } else if(type === "updatedUrbanRural"){
+    yearFilter = "2024-2025";
+    zoneFilter = "URBANO - RURAL";
+    gestorFilter = "__all";
+    selectedName = "__mon";
+  } else if(type === "updatedUrban"){
+    yearFilter = "2024-2025";
+    zoneFilter = "URBANO";
+    gestorFilter = "__all";
+    selectedName = "__mon";
+  }
+  renderSelectors();
+  renderAll();
+  const mapCard = document.querySelector(".map-card");
+  if(mapCard) mapCard.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function resetDashboardView(){
+  quickFilter = "__none";
+  selectedName="__all";
+  gestorFilter="__all";
+  yearFilter="2026";
+  zoneFilter="__all";
+  mapMode="integral";
+  searchTerm="";
+  const si = document.getElementById("searchInput");
+  if(si) si.value="";
+  renderSelectors();
+  renderAll();
+}
+
 function municipioBase(){
   return geojson.features
     .filter(f=>gestorFilter === "__all" || f.properties.gestor_cat === gestorFilter)
+    .filter(f=>yearFilter === "__all" || String(f.properties.anio || "") === yearFilter || isPorActualizar(f))
+    .filter(f=>zoneFilter === "__all" || String(f.properties.zona || "") === zoneFilter || isPorActualizar(f))
     .sort((a,b)=>a.properties.municipio.localeCompare(b.properties.municipio,"es"));
 }
 function passesFilters(f){
   const p=f.properties;
   const q = searchTerm.trim().toLowerCase();
-  const okSearch = !q || [p.municipio,p.gestor_cat,p.gestor_con].join(" ").toLowerCase().includes(q);
+  const okSearch = !q || [p.municipio,p.excel_municipio,p.gestor_cat,p.gestor_con,p.anio,p.zona].join(" ").toLowerCase().includes(q);
   const okGestor = gestorFilter === "__all" || p.gestor_cat === gestorFilter;
-  const okSelect = selectedName === "__all" || (selectedName === "__mon" && p.monitoreado) || p.municipio === selectedName;
-  return okSearch && okGestor && okSelect;
+  const okYear = yearFilter === "__all" || String(p.anio || "") === yearFilter || isPorActualizar(f);
+  const okZone = zoneFilter === "__all" || String(p.zona || "") === zoneFilter || isPorActualizar(f);
+  const okSelect = selectedName === "__all" || (selectedName === "__mon" && isUpdatedFeature(f)) || p.municipio === selectedName;
+  return okSearch && okGestor && okYear && okZone && okSelect && quickFilterMatch(f);
 }
 function getBounds(features){
   let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
@@ -769,14 +1010,35 @@ function geomPath(geom){
 function featureFill(f){
   const p=f.properties;
   if(mapMode==="gestor") return gestorColors[p.gestor_cat] || defaultFill;
-  return p.monitoreado ? integralColor(p.ponderados.integral) : "#d3e0e7";
+  if(isPorActualizar(f)) return "#006d77";
+  if(isUpdatedFeature(f)){
+    if(yearFilter !== "__all" && String(p.anio || "") !== yearFilter && num(p.ponderados.integral) >= .999) return "#12a66a";
+    return integralColor(p.ponderados.integral);
+  }
+  return "#b8cbd4";
 }
 function opacityForFeature(f){
-  if(searchTerm || selectedName !== "__all" || gestorFilter !== "__all") return passesFilters(f) ? 1 : .46;
+  const p=f.properties;
+  const gestorMatch = gestorFilter !== "__all" && p.gestor_cat === gestorFilter;
+  if(isPorActualizar(f)) return quickFilter === "porActualizar" || gestorMatch ? .72 : .35;
+  if(gestorMatch) return 1;
+  if(searchTerm || selectedName !== "__all" || gestorFilter !== "__all" || yearFilter !== "__all" || zoneFilter !== "__all" || quickFilter !== "__none"){
+    if(passesFilters(f)) return 1;
+    if(isUpdatedFeature(f) && num(f.properties.ponderados.integral) >= .999) return .50;
+    return .24;
+  }
   return 1;
 }
+function isFilterActive(){
+  return !!(searchTerm || selectedName !== "__all" || gestorFilter !== "__all" || yearFilter !== "__all" || zoneFilter !== "__all" || quickFilter !== "__none");
+}
 function tooltipText(p){
-  return `<b>${esc(p.municipio)}</b><br>Gestor: ${esc(p.gestor_cat || "Sin gestor")}<br>Resultado integral: ${fmtPct(p.ponderados.integral)}<br>${esc(gapText(p.ponderados.integral))}`;
+  const dummy = {properties:p};
+  if(isPorActualizar(dummy)){
+    return `<b>${esc(p.municipio)}</b><br>Gestor: ${esc(p.gestor_cat || "Sin gestor")}<br>Estado: Por actualizar`;
+  }
+  const estado = (p.actualizado || p.monitoreado) ? fmtPct(p.ponderados.integral) : "Otros Gestores";
+  return `<b>${esc(p.municipio)}</b><br>Gestor: ${esc(p.gestor_cat || "Sin gestor")}<br>Resultado integral: ${estado}<br>Año: ${esc(p.anio || "Sin dato")}<br>Zona: ${esc(p.zona || "Sin dato")}<br>${esc(gapText(p.ponderados.integral))}`;
 }
 function renderMap(){
   const svg=document.getElementById("mapSvg");
@@ -784,7 +1046,9 @@ function renderMap(){
   geojson.features.forEach((f)=>{
     const path=document.createElementNS("http://www.w3.org/2000/svg","path");
     path.setAttribute("d", geomPath(f.geometry));
-    path.setAttribute("class","feature" + (f.properties.municipio===selectedName ? " selected":""));
+    const matched = isFilterActive() && passesFilters(f);
+    const gestorMatched = gestorFilter !== "__all" && f.properties.gestor_cat === gestorFilter;
+    path.setAttribute("class","feature" + (f.properties.municipio===selectedName ? " selected":"") + (matched ? " filtered-match":"") + (gestorMatched ? " gestor-match":""));
     path.setAttribute("fill", featureFill(f));
     path.setAttribute("opacity", opacityForFeature(f));
     path.dataset.name=f.properties.municipio;
@@ -819,7 +1083,9 @@ function renderLegend(){
       ["#00afd7","45% - 59,9%"],
       ["#f4b41a","30% - 44,9%"],
       ["#d61f2a","< 30%"],
-      ["#d3e0e7","Sin avance cargado"]
+      ["#12a66a","Actualizado"],
+      ["rgba(0,109,119,.35)","Por actualizar"],
+      ["#b8cbd4","Otros Gestores"]
     ];
     el.innerHTML = `<div class="legend-title">Resultado integral</div><div class="legend-items">` +
       rows.map(r=>`<div class="legend-row"><span class="swatch" style="background:${r[0]}"></span><span>${r[1]}</span></div>`).join("") +
@@ -831,31 +1097,42 @@ function renderSelectors(){
   gestorSelect.innerHTML = `<option value="__all">Todos los gestores</option>` + gestores().map(g=>`<option value="${esc(g)}">${esc(g)}</option>`).join("");
   gestorSelect.value = gestorFilter;
 
+  const yearSelect=document.getElementById("yearSelect");
+  if(yearSelect){
+    const ys = years();
+    yearSelect.innerHTML = ys.map(y=>`<option value="${esc(y)}">${esc(y)}</option>`).join("") + `<option value="__all">Todos los años</option>`;
+    yearSelect.value = ys.map(String).includes(String(yearFilter)) || yearFilter === "__all" ? yearFilter : "2026";
+  }
+
+  const zoneSelect=document.getElementById("zoneSelect");
+  if(zoneSelect){
+    zoneSelect.innerHTML = `<option value="__all">Todas las zonas</option>` + zones().map(z=>`<option value="${esc(z)}">${esc(z)}</option>`).join("");
+    zoneSelect.value = zoneFilter;
+  }
+
   const select=document.getElementById("municipioSelect");
   const feats=municipioBase();
   const validNames=new Set(feats.map(f=>f.properties.municipio));
   if(selectedName !== "__all" && selectedName !== "__mon" && !validNames.has(selectedName)) selectedName="__all";
-  select.innerHTML = `<option value="__all">Todos los municipios</option><option value="__mon">Solo monitoreados</option>` +
+  select.innerHTML = `<option value="__all">Todos los municipios</option><option value="__mon">Solo actualizados</option>` +
     feats.map(f=>`<option value="${esc(f.properties.municipio)}">${esc(f.properties.municipio)}</option>`).join("");
   select.value = selectedName;
   document.getElementById("mapMode").value = mapMode;
 }
 function avg(arr){ const vals=arr.filter(v=>num(v)!==null); return vals.length ? vals.reduce((a,b)=>a+b,0)/vals.length : null; }
 function renderKpis(){
-  const m=monitored();
+  const m=filteredUpdatedFeatures();
   const avgInt=avg(m.map(f=>f.properties.ponderados.integral));
-  const sorted=[...m].sort((a,b)=>(b.properties.ponderados.integral||0)-(a.properties.ponderados.integral||0));
-  const leader=sorted[0];
-  const lagger=sorted[sorted.length-1];
-  const deptCount=geojson.features.filter(f=>f.properties.gestor_cat==="DEPARTAMENTO DE CUNDINAMARCA").length;
   const kpis=[
-    ["Municipios monitoreados", String(m.length), "Cogua, Venecia, Pulí y Guayabal de Síquima"],
-    ["Promedio integral", fmtPct(avgInt), "Avance medio de los municipios monitoreados"],
-    ["Mayor avance", esc(leader.properties.municipio), fmtPct(leader.properties.ponderados.integral)],
-    ["Municipio menos avanzado", esc(lagger.properties.municipio), fmtPct(lagger.properties.ponderados.integral)],
-    ["Municipios gestor Dpto.", String(deptCount), "DEPARTAMENTO DE CUNDINAMARCA"]
+    [`Actualizados ${esc(activeYearLabel())}`, String(m.length), "Municipios en la vista actual", "updated2026"],
+    ["Promedio integral", fmtPct(avgInt), `Avance medio ${esc(activeYearLabel())}`, ""],
+    ["Gestor Dpto.", String(deptTotalCount()), "Total municipios del Departamento de Cundinamarca", "dept"],
+    ["Por actualizar", String(porActualizarDeptCount()), "Gestor Departamento de Cundinamarca", "porActualizar"],
+    ["Actualizados", String(updatedZoneCount("URBANO - RURAL")), "Zona urbano - rural", "updatedUrbanRural"],
+    ["Actualizado urbano", String(updatedZoneCount("URBANO")), "Zona urbana", "updatedUrban"]
   ];
-  document.getElementById("kpis").innerHTML=kpis.map(k=>`<div class="card kpi"><div class="label">${k[0]}</div><div class="value">${k[1]}</div><div class="note">${k[2]}</div></div>`).join("");
+  document.getElementById("kpis").innerHTML=kpis.map(k=>`<div class="card kpi ${k[3] ? "kpi-action" : ""} ${quickFilter === k[3] ? "kpi-active" : ""}" ${k[3] ? `data-action="${k[3]}"` : ""}><div class="label">${k[0]}</div><div class="value">${k[1]}</div><div class="note">${k[2]}</div></div>`).join("");
+  document.querySelectorAll(".kpi-action").forEach(card=>card.addEventListener("click",()=>applyQuickFilter(card.dataset.action)));
 }
 function miniPhase(label,value,color){
   const w = num(value)===null ? 0 : Math.max(0,Math.min(100,value*100));
@@ -864,17 +1141,33 @@ function miniPhase(label,value,color){
 function renderMunicipalityCards(){
   const el = document.getElementById("municipalityCards");
   if(!el) return;
-  el.innerHTML = monitored().map(f=>{
+  const rows = filteredUpdatedFeatures();
+  if(!rows.length){
+    el.innerHTML = `<article class="municipality-card compact-card"><div class="municipality-info"><div class="municipality-title">Sin municipios</div><div class="municipality-gap">No hay registros actualizados para los filtros activos.</div></div></article>`;
+    return;
+  }
+  el.innerHTML = rows.map(f=>{
     const p=f.properties;
     const intg=p.ponderados.integral;
     const deg=num(intg)===null ? 0 : Math.max(0,Math.min(360,intg*360));
     const color=integralColor(intg);
     const selected = p.municipio === selectedName ? " selected-card" : "";
+    const completedOnly = String(p.anio || "") !== "2026" && num(intg) !== null && intg >= .999;
+    if(completedOnly){
+      return `<article class="municipality-card compact-card${selected}" data-name="${esc(p.municipio)}">
+        <div class="donut" style="background:conic-gradient(#12a66a 360deg,#e8f0f4 0deg)"><span>100%</span></div>
+        <div class="municipality-info">
+          <div class="municipality-title">${esc(p.municipio)}</div>
+          <div class="municipality-status" style="color:#12a66a">Actualizado</div>
+          <div class="municipality-gap">${esc(p.anio || "")} · ${esc(p.zona || "")} · información cerrada</div>
+        </div>
+      </article>`;
+    }
     return `<article class="municipality-card${selected}" data-name="${esc(p.municipio)}">
       <div class="donut" style="background:conic-gradient(${color} ${deg}deg,#e8f0f4 0deg)"><span>${fmtPct(intg)}</span></div>
       <div class="municipality-info">
         <div class="municipality-title">${esc(p.municipio)}</div>
-        <div class="municipality-status" style="color:${color}">${esc(statusLabel(intg))}</div>
+        <div class="municipality-status" style="color:${color}">${esc(statusLabel(intg))} · ${esc(p.anio || "Sin año")}</div>
         <div class="mini-phases">
           ${miniPhase("Pre",p.indices.preoperativo,"#1bb7a5")}
           ${miniPhase("Oper",p.indices.operativo,"#0079a9")}
@@ -922,20 +1215,29 @@ function renderComponents(p,group){
   }).join("");
 }
 function renderOverviewDetails(){
-  const rows = monitored();
+  const rows = filteredUpdatedFeatures();
   const details=document.getElementById("details");
+  const prevDone = completedPreviousFeatures().length;
   details.innerHTML = `
     <h2>Detalle general</h2>
-    <div class="detail-title">Municipios monitoreados</div>
-    <div class="detail-sub">Vista integral de los 4 municipios monitoreados. Seleccione un municipio en el mapa o en el filtro para ver su detalle individual.</div>
+    <div class="detail-title">Vista ${esc(activeYearLabel())}</div>
+    <div class="detail-sub">Panel enfocado en los municipios del filtro activo. Los años anteriores se resumen como actualizados.</div>
     <div class="overview-grid">
       ${rows.map(f=>{
         const p=f.properties;
         const intg=p.ponderados.integral;
         const deg=num(intg)===null ? 0 : Math.max(0,Math.min(360,intg*360));
+        const completedOnly = String(p.anio || "") !== "2026" && num(intg) !== null && intg >= .999;
+        if(completedOnly){
+          return `<div class="overview-card${p.municipio === selectedName ? " selected-card" : ""}" data-name="${esc(p.municipio)}">
+            <div class="overview-name">${esc(p.municipio)}</div>
+            <div class="overview-sub">${esc(p.anio || "Sin año")} · ${esc(p.zona || "Sin zona")}</div>
+            <div class="gap-box">Actualizado</div>
+          </div>`;
+        }
         return `<div class="overview-card${p.municipio === selectedName ? " selected-card" : ""}" data-name="${esc(p.municipio)}">
           <div class="overview-name">${esc(p.municipio)}</div>
-          <div class="overview-sub">${esc(p.gestor_cat || "Sin gestor")}</div>
+          <div class="overview-sub">${esc(p.gestor_cat || "Sin gestor")} · ${esc(p.anio || "Sin año")} · ${esc(p.zona || "Sin zona")}</div>
           <div class="mini-body">
             <div class="mini-ring" style="background:conic-gradient(${integralColor(intg)} ${deg}deg,#e8f0f4 0deg)"><span>${fmtPct(intg,1)}</span></div>
             <div class="status-line">
@@ -948,7 +1250,7 @@ function renderOverviewDetails(){
         </div>`;
       }).join("")}
     </div>
-    <div class="overview-note">Los valores mostrados corresponden al índice preoperativo, índice operativo, índice post, resultado integral y brecha faltante de cada municipio monitoreado.</div>
+    <div class="overview-note">${prevDone} municipios de años anteriores están registrados como actualizados.</div>
   `;
   details.querySelectorAll(".overview-card").forEach(card=>card.addEventListener("click",()=>selectMunicipality(card.dataset.name)));
 }
@@ -965,7 +1267,7 @@ function renderMunicipalDetails(feature){
   details.innerHTML = `
     <h2>Detalle municipal</h2>
     <div class="detail-title">${esc(p.municipio)}</div>
-    <div class="detail-sub">${esc(p.gestor_cat || "Sin gestor catastral")} · ${esc(p.gestor_con || "Sin tipo de gestión")}</div>
+    <div class="detail-sub">${esc(p.gestor_cat || "Sin gestor catastral")} · ${esc(p.gestor_con || "Sin tipo de gestión")} · ${esc(p.anio || "Sin año")} · ${esc(p.zona || "Sin zona")}</div>
     <div class="score-ring">
       <div class="ring" style="background:conic-gradient(${ringColor} ${deg}deg,#e8f0f4 0deg)"><span>${fmtPct(intg,1)}</span></div>
       <div class="status-line">
@@ -977,6 +1279,8 @@ function renderMunicipalDetails(feature){
     <div class="gap-box">${esc(gapText(intg))}</div>
     <div class="meta-grid">
       ${meta("Código", p.codigo || "Sin dato")}
+      ${meta("Año", p.anio || "Sin dato")}
+      ${meta("Zona", p.zona || "Sin dato")}
       ${meta("Tipo de gestión", p.gestor_con || "Sin dato")}
       ${meta("Acto administrativo", p.acto_admin || "Sin dato")}
       ${meta("Inicio con el operador catastral", prettyDate(p.inicio))}
@@ -997,7 +1301,7 @@ function renderDetails(feature=getSelectedFeature()){
   return renderMunicipalDetails(feature);
 }
 function renderRanking(){
-  const rows=[...monitored()].sort((a,b)=>(b.properties.ponderados.integral||0)-(a.properties.ponderados.integral||0));
+  const rows=[...filteredUpdatedFeatures()].sort((a,b)=>(b.properties.ponderados.integral||0)-(a.properties.ponderados.integral||0));
   document.getElementById("rankingChart").innerHTML=rows.map(f=>{
     const p=f.properties, v=p.ponderados.integral, w=num(v)===null?0:v*100, c=integralColor(v);
     return `<div class="rank-row" data-name="${esc(p.municipio)}"><div class="rank-label"><span class="status-dot" style="background:${c}"></span>${esc(p.municipio)}</div><div class="rank-track"><div class="rank-fill" style="width:${w}%;background:${c}"></div></div><b>${fmtPct(v)}</b></div>`;
@@ -1006,7 +1310,7 @@ function renderRanking(){
 }
 function renderPhaseChart(){
   const phaseEl = document.getElementById("phaseChart");
-  phaseEl.innerHTML=monitored().map(f=>{
+  phaseEl.innerHTML=filteredUpdatedFeatures().map(f=>{
     const p=f.properties;
     const intg = p.ponderados.integral;
     return `<div class="compare-card${p.municipio === selectedName ? " selected-card" : ""}" data-name="${esc(p.municipio)}">
@@ -1030,7 +1334,7 @@ function hasIncompleteData(p){
 }
 function buildAlerts(){
   const alerts = [];
-  monitored().forEach(f=>{
+  filteredUpdatedFeatures().forEach(f=>{
     const p=f.properties;
     const intg=num(p.ponderados.integral);
     const post=num(p.indices.post);
@@ -1066,6 +1370,8 @@ function renderAlerts(){
 function tableSortValue(p, field){
   if(field==="municipio") return p.municipio || "";
   if(field==="gestor") return p.gestor_cat || "";
+  if(field==="anio") return p.anio || "";
+  if(field==="zona") return p.zona || "";
   if(field==="pre") return num(p.indices.preoperativo);
   if(field==="oper") return num(p.indices.operativo);
   if(field==="post") return num(p.indices.post);
@@ -1073,7 +1379,7 @@ function tableSortValue(p, field){
   return "";
 }
 function sortedTableFeatures(){
-  const rows = [...monitored()];
+  const rows = [...filteredUpdatedFeatures()];
   const {field, dir} = tableSort;
   const mult = dir === "asc" ? 1 : -1;
   rows.sort((a,b)=>{
@@ -1104,6 +1410,8 @@ function renderTable(){
     return `<tr data-name="${esc(p.municipio)}">
       <td><span class="status-dot" style="background:${c}"></span><b>${esc(p.municipio)}</b></td>
       <td>${esc(p.gestor_cat)}</td>
+      <td>${esc(p.anio || "")}</td>
+      <td>${esc(p.zona || "")}</td>
       <td class="num">${fmtPct(p.indices.preoperativo)}</td>
       <td class="num">${fmtPct(p.indices.operativo)}</td>
       <td class="num">${fmtPct(p.indices.post)}</td>
@@ -1114,10 +1422,10 @@ function renderTable(){
   updateSortHeaders();
 }
 function exportCSV(){
-  const header=["Municipio","Gestor catastral","Indice Preoperativo","Indice Operativo","Indice Post","Resultado integral","Brecha faltante"];
+  const header=["Municipio","Gestor catastral","Año","Zona","Indice Preoperativo","Indice Operativo","Indice Post","Resultado integral","Brecha faltante"];
   const rows=sortedTableFeatures().map(f=>{
     const p=f.properties;
-    return [p.municipio,p.gestor_cat,p.indices.preoperativo,p.indices.operativo,p.indices.post,p.ponderados.integral,gapValue(p.ponderados.integral)];
+    return [p.municipio,p.gestor_cat,p.anio,p.zona,p.indices.preoperativo,p.indices.operativo,p.indices.post,p.ponderados.integral,gapValue(p.ponderados.integral)];
   });
   const csv=[header,...rows].map(r=>r.map(x=>`"${String(x??"").replaceAll('"','""')}"`).join(",")).join("\n");
   const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"});
@@ -1142,6 +1450,8 @@ function municipalReportHtml(f){
       <div><b>Resultado integral:</b> ${fmtPct(p.ponderados.integral)}</div>
       <div><b>Brecha faltante:</b> ${fmtPct(gapValue(p.ponderados.integral))}</div>
       <div><b>Gestor catastral:</b> ${esc(p.gestor_cat || "Sin dato")}</div>
+      <div><b>Año:</b> ${esc(p.anio || "Sin dato")}</div>
+      <div><b>Zona:</b> ${esc(p.zona || "Sin dato")}</div>
       <div><b>Tipo de gestión:</b> ${esc(p.gestor_con || "Sin dato")}</div>
       <div><b>Código:</b> ${esc(p.codigo || "Sin dato")}</div>
       <div><b>Inicio con el operador catastral:</b> ${esc(prettyDate(p.inicio))}</div>
@@ -1160,11 +1470,11 @@ function municipalReportHtml(f){
 }
 function generalReportHtml(){
   return `
-    <h2>Reporte general de municipios monitoreados</h2>
-    <table><thead><tr><th>Municipio</th><th>Preoperativo</th><th>Operativo</th><th>Post</th><th>Resultado integral</th><th>Brecha faltante</th></tr></thead><tbody>
+    <h2>Reporte general de municipios actualizados</h2>
+    <table><thead><tr><th>Municipio</th><th>Año</th><th>Zona</th><th>Preoperativo</th><th>Operativo</th><th>Post</th><th>Resultado integral</th><th>Brecha faltante</th></tr></thead><tbody>
     ${monitored().map(f=>{
       const p=f.properties;
-      return `<tr><td>${esc(p.municipio)}</td><td>${fmtPct(p.indices.preoperativo)}</td><td>${fmtPct(p.indices.operativo)}</td><td>${fmtPct(p.indices.post)}</td><td>${fmtPct(p.ponderados.integral)}</td><td>${fmtPct(gapValue(p.ponderados.integral))}</td></tr>`;
+      return `<tr><td>${esc(p.municipio)}</td><td>${esc(p.anio || "")}</td><td>${esc(p.zona || "")}</td><td>${fmtPct(p.indices.preoperativo)}</td><td>${fmtPct(p.indices.operativo)}</td><td>${fmtPct(p.indices.post)}</td><td>${fmtPct(p.ponderados.integral)}</td><td>${fmtPct(gapValue(p.ponderados.integral))}</td></tr>`;
     }).join("")}
     </tbody></table>
     <h3>Alertas de seguimiento</h3>
@@ -1547,7 +1857,7 @@ th,td{padding:8px 9px;border-bottom:1px solid #e6eef2;text-align:left}
     -webkit-overflow-scrolling:touch;
   }
   table{
-    min-width:720px;
+    min-width:900px;
   }
   th,td{
     padding:8px;
@@ -1603,6 +1913,110 @@ th,td{padding:8px 9px;border-bottom:1px solid #e6eef2;text-align:left}
   }
 }
 
+
+/* Minimal desktop layout: map visible first, filters in collapsible drawer */
+.filter-drawer{border-bottom:1px solid #e4edf2;background:linear-gradient(90deg,#ffffff,#f8fcfd)}
+.filter-drawer summary{cursor:pointer;list-style:none;padding:12px 16px;font-weight:850;color:#063450;display:flex;align-items:center;justify-content:space-between}
+.filter-drawer summary::-webkit-details-marker{display:none}
+.filter-drawer summary::after{content:"▾";font-size:13px;color:#607381}
+.filter-drawer[open] summary::after{content:"▴"}
+.filter-drawer .toolbar{border-bottom:0;padding-top:0}
+.kpis{grid-template-columns:repeat(5,minmax(160px,1fr));gap:10px;margin-bottom:10px}
+.kpi{min-height:104px}
+.municipality-cards{grid-template-columns:repeat(4,minmax(220px,1fr));gap:10px;margin-bottom:10px}
+.compact-card{grid-template-columns:72px minmax(0,1fr)}
+.compact-card .donut{width:72px;height:72px}
+.compact-card .donut::before{width:48px;height:48px}
+.grid-main{grid-template-columns:minmax(700px,1.35fr) minmax(360px,.65fr);gap:12px}
+.map-card{min-height:690px}
+.map-wrap{min-height:625px}
+.panel{min-height:690px;max-height:690px;overflow:auto}
+.sections{margin-top:12px}
+@media(min-width:1181px){.sections{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.section.full{grid-column:1/-1}}
+@media(max-width:1180px){.panel{max-height:none}}
+@media(max-width:760px){.filter-drawer summary{padding:12px}.map-card,.panel{min-height:auto;max-height:none}.map-wrap{min-height:520px}.kpis{grid-template-columns:minmax(0,1fr)!important}.municipality-cards{grid-template-columns:minmax(0,1fr)!important}}
+
+
+/* Ajustes v2: KPIs solicitados, referencia con más color y por actualizar en teal al 50% */
+.kpis{grid-template-columns:repeat(6,minmax(145px,1fr));gap:10px}
+.kpi .value{font-size:25px}
+.kpi .note{line-height:1.25;overflow-wrap:anywhere}
+@media(max-width:1280px){.kpis{grid-template-columns:repeat(3,minmax(180px,1fr))}}
+@media(max-width:760px){.kpis{grid-template-columns:minmax(0,1fr)!important}.kpi .value{font-size:32px}}
+
+
+/* Ajustes v3: mejor lectura de filtros, actualizado más verde y por actualizar más transparente */
+.feature.filtered-match{
+  stroke:#052f3d;
+  stroke-width:1.75;
+  filter:drop-shadow(0 2px 4px rgba(0,36,50,.45));
+}
+.feature.filtered-match:hover{
+  stroke:#001f2b;
+  stroke-width:2.3;
+}
+.feature.selected{
+  stroke:#031923;
+  stroke-width:2.7;
+  filter:drop-shadow(0 3px 6px rgba(0,26,40,.55));
+}
+.legend .swatch{
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);
+}
+
+
+/* Ajustes v4: KPIs interactivos, gestor filtrado visible y botón superior */
+.top-reset-button{
+  height:38px;
+  border:1px solid #d7e4eb;
+  border-radius:12px;
+  padding:0 14px;
+  background:#f8fbfc;
+  color:#063450;
+  font:800 13px "Segoe UI",sans-serif;
+  cursor:pointer;
+  white-space:nowrap;
+}
+.top-reset-button:hover{
+  background:#eef7fa;
+}
+.kpi-action{
+  cursor:pointer;
+  transition:transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+}
+.kpi-action:hover{
+  transform:translateY(-1px);
+  box-shadow:0 14px 30px rgba(6,60,92,.14);
+  border-color:#9ed7e8;
+}
+.kpi-active{
+  border-color:#063c5c!important;
+  box-shadow:0 14px 30px rgba(6,60,92,.18)!important;
+}
+.feature.gestor-match{
+  stroke:#003544;
+  stroke-width:1.65;
+  filter:drop-shadow(0 2px 4px rgba(0,38,50,.40));
+}
+.feature.filtered-match{
+  stroke:#001f2b;
+  stroke-width:2;
+  filter:drop-shadow(0 3px 6px rgba(0,36,50,.55));
+}
+@media(max-width:760px){
+  header{
+    gap:10px;
+  }
+  .top-reset-button{
+    width:100%;
+    margin-top:10px;
+  }
+  .kpis,.municipality-cards,.grid-main,.sections{
+    max-width:100%;
+    overflow:hidden;
+  }
+}
+
 </style></head><body>
     <header>
       <div><h1>Dashboard de avance catastral 2026</h1><div class="sub">${esc(title)}</div></div>
@@ -1632,11 +2046,14 @@ function renderAll(){
   renderTable();
   document.getElementById("totalMunicipios").textContent=String(geojson.features.length);
 }
-document.getElementById("municipioSelect").addEventListener("change",e=>{ selectedName=e.target.value; renderAll(); });
-document.getElementById("gestorSelect").addEventListener("change",e=>{ gestorFilter=e.target.value; selectedName="__all"; renderSelectors(); renderAll(); });
-document.getElementById("mapMode").addEventListener("change",e=>{ mapMode=e.target.value; renderAll(); });
-document.getElementById("searchInput").addEventListener("input",e=>{ searchTerm=e.target.value; renderMap(); });
-document.getElementById("resetBtn").addEventListener("click",()=>{ selectedName="__all"; gestorFilter="__all"; mapMode="integral"; searchTerm=""; document.getElementById("searchInput").value=""; renderSelectors(); renderAll(); });
+document.getElementById("municipioSelect").addEventListener("change",e=>{ clearQuickFilter(); selectedName=e.target.value; renderAll(); });
+document.getElementById("gestorSelect").addEventListener("change",e=>{ clearQuickFilter(); gestorFilter=e.target.value; selectedName="__all"; renderSelectors(); renderAll(); });
+document.getElementById("yearSelect").addEventListener("change",e=>{ yearFilter=e.target.value; selectedName="__all"; renderSelectors(); renderAll(); });
+document.getElementById("zoneSelect").addEventListener("change",e=>{ zoneFilter=e.target.value; selectedName="__all"; renderSelectors(); renderAll(); });
+document.getElementById("mapMode").addEventListener("change",e=>{ clearQuickFilter(); mapMode=e.target.value; renderAll(); });
+document.getElementById("searchInput").addEventListener("input",e=>{ clearQuickFilter(); searchTerm=e.target.value; renderMap(); renderKpis(); });
+document.getElementById("resetBtn").addEventListener("click",resetDashboardView);
+document.getElementById("topResetBtn")?.addEventListener("click",resetDashboardView);
 document.getElementById("exportBtn").addEventListener("click",exportCSV);
 document.getElementById("pdfBtn").addEventListener("click",exportPDFReport);
 document.querySelectorAll("#summaryTable th[data-sort]").forEach(th=>{
