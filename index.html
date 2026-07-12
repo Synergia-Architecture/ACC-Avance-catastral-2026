@@ -998,6 +998,99 @@ html,body{overflow:hidden!important}
   }
 }
 
+
+/* v11: primera vista web sin cruces; Mapa base a la izquierda de Transparencia */
+@media(min-width:981px){
+  .filter-panel{
+    left:18px!important;
+    top:118px!important;
+    right:auto!important;
+    bottom:auto!important;
+    width:340px!important;
+  }
+
+  /* Sube Información General para no tapar la leyenda Resultado integral */
+  .kpi-panel{
+    left:18px!important;
+    top:198px!important;
+    right:auto!important;
+    bottom:auto!important;
+    width:340px!important;
+    max-height:470px!important;
+  }
+
+  .legend{
+    left:18px!important;
+    bottom:18px!important;
+    top:auto!important;
+    right:auto!important;
+    z-index:12!important;
+  }
+
+  /* Orden solicitado: Mapa base a la izquierda de Transparencia */
+  .basemap-panel{
+    left:calc(50vw - 35px)!important;
+    top:24px!important;
+    right:auto!important;
+    bottom:auto!important;
+    width:260px!important;
+  }
+
+  .transparency-panel{
+    left:calc(50vw + 245px)!important;
+    top:24px!important;
+    right:auto!important;
+    bottom:auto!important;
+    width:260px!important;
+  }
+
+  .details-panel{
+    right:18px!important;
+    top:185px!important;
+    left:auto!important;
+    bottom:auto!important;
+    width:360px!important;
+    max-height:calc(100vh - 225px)!important;
+  }
+
+  .top-reset-button{
+    position:absolute!important;
+    top:26px!important;
+    right:18px!important;
+    left:auto!important;
+    bottom:auto!important;
+  }
+}
+
+/* Ajuste para pantallas de portátil más angostas: evita cruce con detalle */
+@media(min-width:981px) and (max-width:1500px){
+  .basemap-panel{
+    left:430px!important;
+    top:106px!important;
+    width:250px!important;
+  }
+  .transparency-panel{
+    left:700px!important;
+    top:106px!important;
+    width:250px!important;
+  }
+  .details-panel{
+    right:16px!important;
+    top:185px!important;
+    width:340px!important;
+  }
+}
+
+/* Móvil: texto del botón visible */
+@media(max-width:980px){
+  .top-reset-button{
+    color:#d8e0e6!important;
+    background:#063c5c!important;
+    border-color:#063c5c!important;
+    font-weight:900!important;
+  }
+}
+
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -3385,6 +3478,71 @@ renderAll();
   setTimeout(()=>{markPanelsAsMoved(); applyCleanInitialLayout();}, 80);
   setTimeout(applyCleanInitialLayout, 800);
   setTimeout(applyCleanInitialLayout, 1800);
+})();
+</script>
+
+
+<script>
+(function(){
+  function applyInitialWebLayoutV11(){
+    if(window.matchMedia("(max-width:980px)").matches) return;
+
+    const wide = window.innerWidth > 1500;
+    const layout = wide ? [
+      [".filter-panel", {left:"18px", top:"118px", right:"auto", bottom:"auto", width:"340px"}],
+      [".kpi-panel", {left:"18px", top:"198px", right:"auto", bottom:"auto", width:"340px"}],
+      [".basemap-panel", {left:"calc(50vw - 35px)", top:"24px", right:"auto", bottom:"auto", width:"260px"}],
+      [".transparency-panel", {left:"calc(50vw + 245px)", top:"24px", right:"auto", bottom:"auto", width:"260px"}],
+      [".details-panel", {right:"18px", top:"185px", left:"auto", bottom:"auto", width:"360px"}]
+    ] : [
+      [".filter-panel", {left:"18px", top:"118px", right:"auto", bottom:"auto", width:"340px"}],
+      [".kpi-panel", {left:"18px", top:"198px", right:"auto", bottom:"auto", width:"340px"}],
+      [".basemap-panel", {left:"430px", top:"106px", right:"auto", bottom:"auto", width:"250px"}],
+      [".transparency-panel", {left:"700px", top:"106px", right:"auto", bottom:"auto", width:"250px"}],
+      [".details-panel", {right:"16px", top:"185px", left:"auto", bottom:"auto", width:"340px"}]
+    ];
+
+    layout.forEach(([selector, pos])=>{
+      const el = document.querySelector(selector);
+      if(!el || el.dataset.userMoved === "1") return;
+      el.style.setProperty("position","absolute","important");
+      Object.entries(pos).forEach(([k,v])=>el.style.setProperty(k,v,"important"));
+    });
+
+    const legend = document.querySelector(".legend");
+    if(legend){
+      legend.style.setProperty("left","18px","important");
+      legend.style.setProperty("bottom","18px","important");
+      legend.style.setProperty("top","auto","important");
+      legend.style.setProperty("right","auto","important");
+    }
+  }
+
+  function markMovedPanelsV11(){
+    const handles = ".filter-drawer summary,.info-dragbar,.panel-dragbar,.basemap-dragbar,.transparency-dragbar";
+    document.querySelectorAll(".draggable-panel").forEach(panel=>{
+      if(panel.dataset.v11MarkReady) return;
+      panel.dataset.v11MarkReady = "1";
+      panel.addEventListener("pointerdown", function(ev){
+        if(window.matchMedia("(max-width:980px)").matches) return;
+        if(ev.target.closest(handles)) panel.dataset.userMoved = "1";
+      }, true);
+    });
+  }
+
+  const previousRenderAll = window.renderAll;
+  if(typeof previousRenderAll === "function" && !window.__v11LayoutWrapped){
+    window.__v11LayoutWrapped = true;
+    window.renderAll = function(){
+      previousRenderAll();
+      markMovedPanelsV11();
+      applyInitialWebLayoutV11();
+    };
+  }
+
+  setTimeout(()=>{markMovedPanelsV11(); applyInitialWebLayoutV11();}, 80);
+  setTimeout(applyInitialWebLayoutV11, 700);
+  setTimeout(applyInitialWebLayoutV11, 1800);
 })();
 </script>
 
