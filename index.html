@@ -926,6 +926,78 @@ html,body{overflow:hidden!important}
   }
 }
 
+
+/* v10: posición inicial sin superposición y texto móvil visible */
+@media(min-width:981px){
+  .filter-panel{
+    left:18px!important;
+    top:118px!important;
+    right:auto!important;
+    bottom:auto!important;
+    width:340px!important;
+  }
+  .kpi-panel{
+    left:18px!important;
+    top:405px!important;
+    right:auto!important;
+    bottom:auto!important;
+    width:340px!important;
+  }
+  .transparency-panel{
+    left:520px!important;
+    top:112px!important;
+    right:auto!important;
+    bottom:auto!important;
+    width:260px!important;
+  }
+  .basemap-panel{
+    left:800px!important;
+    top:112px!important;
+    right:auto!important;
+    bottom:auto!important;
+    width:260px!important;
+  }
+  .details-panel{
+    right:18px!important;
+    top:185px!important;
+    left:auto!important;
+    bottom:auto!important;
+    width:360px!important;
+    max-height:calc(100vh - 225px)!important;
+  }
+  .top-reset-button{
+    position:absolute!important;
+    top:26px!important;
+    right:18px!important;
+    left:auto!important;
+    bottom:auto!important;
+  }
+}
+
+/* Vista móvil: botón visible y firma sin tapar controles */
+@media(max-width:980px){
+  .top-reset-button{
+    color:#d8e0e6!important;
+    background:#063c5c!important;
+    border-color:#063c5c!important;
+    text-shadow:none!important;
+    font-weight:900!important;
+  }
+  .author-credit{
+    position:fixed!important;
+    right:8px!important;
+    bottom:2px!important;
+    left:auto!important;
+    font-size:7px!important;
+    line-height:1!important;
+    padding:3px 6px!important;
+    max-width:205px!important;
+    opacity:.62!important;
+    z-index:10!important;
+    pointer-events:none!important;
+  }
+}
+
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -3263,6 +3335,56 @@ renderAll();
 
   setTimeout(()=>{markMovedOnDrag(); setInitialPanelPositions();}, 120);
   setTimeout(setInitialPanelPositions, 700);
+})();
+</script>
+
+
+<script>
+(function(){
+  function applyCleanInitialLayout(){
+    if(window.matchMedia("(max-width:980px)").matches) return;
+
+    const layout = [
+      [".filter-panel", {left:"18px", top:"118px", right:"auto", bottom:"auto", width:"340px"}],
+      [".kpi-panel", {left:"18px", top:"405px", right:"auto", bottom:"auto", width:"340px"}],
+      [".transparency-panel", {left:"520px", top:"112px", right:"auto", bottom:"auto", width:"260px"}],
+      [".basemap-panel", {left:"800px", top:"112px", right:"auto", bottom:"auto", width:"260px"}],
+      [".details-panel", {right:"18px", top:"185px", left:"auto", bottom:"auto", width:"360px"}]
+    ];
+
+    layout.forEach(([selector, pos])=>{
+      const el = document.querySelector(selector);
+      if(!el || el.dataset.userMoved === "1") return;
+      el.style.setProperty("position","absolute","important");
+      Object.entries(pos).forEach(([k,v])=>el.style.setProperty(k,v,"important"));
+    });
+  }
+
+  function markPanelsAsMoved(){
+    const handles = ".filter-drawer summary,.info-dragbar,.panel-dragbar,.basemap-dragbar,.transparency-dragbar";
+    document.querySelectorAll(".draggable-panel").forEach(panel=>{
+      if(panel.dataset.cleanLayoutMarkReady) return;
+      panel.dataset.cleanLayoutMarkReady = "1";
+      panel.addEventListener("pointerdown", function(ev){
+        if(window.matchMedia("(max-width:980px)").matches) return;
+        if(ev.target.closest(handles)) panel.dataset.userMoved = "1";
+      }, true);
+    });
+  }
+
+  const priorRenderAll = window.renderAll;
+  if(typeof priorRenderAll === "function" && !window.__cleanInitialLayoutWrapped){
+    window.__cleanInitialLayoutWrapped = true;
+    window.renderAll = function(){
+      priorRenderAll();
+      markPanelsAsMoved();
+      applyCleanInitialLayout();
+    };
+  }
+
+  setTimeout(()=>{markPanelsAsMoved(); applyCleanInitialLayout();}, 80);
+  setTimeout(applyCleanInitialLayout, 800);
+  setTimeout(applyCleanInitialLayout, 1800);
 })();
 </script>
 
